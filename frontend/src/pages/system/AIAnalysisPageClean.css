@@ -1,0 +1,111 @@
+.ai-review-disclaimer {
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border-left: 3px solid #b91c1c;
+  border-radius: 4px;
+  background: #fff8f8;
+  color: #626d7b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ai-result-summary {
+  margin: 14px 0 0;
+  color: #596575;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.ai-no-factors {
+  display: block;
+  margin-top: 13px;
+  color: #8a5b10;
+  font-size: 12px;
+}
+
+.ai-review-controls {
+  display: grid;
+  grid-template-columns: minmax(150px, .7fr) minmax(220px, 1.4fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.ai-review-controls label,
+.ai-review-controls > div > label {
+  display: block;
+  margin-bottom: 6px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ai-review-controls select,
+.ai-review-controls textarea {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d9dee6;
+  border-radius: 7px;
+  background: #fff;
+  color: #263244;
+  font: inherit;
+  font-size: 13px;
+}
+
+.ai-review-controls textarea {
+  min-height: 70px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.ai-review-controls select:focus-visible,
+.ai-review-controls textarea:focus-visible,
+.ai-review-actions button:focus-visible {
+  outline: 3px solid #b91c1c;
+  outline-offset: 2px;
+}
+
+.ai-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-review-actions button {
+  min-height: 44px;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.ai-feedback-history {
+  display: grid;
+  gap: 5px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #d9eee3;
+  border-radius: 8px;
+  background: #f5fbf7;
+  color: #385b48;
+  font-size: 12px;
+}
+
+.ai-feedback-history span { color: #6b7c72; }
+.ai-feedback-history p { margin: 0; color: #53645a; white-space: pre-wrap; }
+
+@media (max-width: 800px) {
+  .ai-review-controls { grid-template-columns: 1fr 1fr; }
+  .ai-review-note { grid-column: 1 / -1; }
+  .ai-review-actions { grid-column: 1 / -1; }
+  .ai-review-actions button { flex: 1 1 180px; }
+}
+
+@media (max-width: 540px) {
+  .ai-review-controls { grid-template-columns: 1fr; }
+  .ai-review-note,.ai-review-actions { grid-column: auto; }
+  .ai-review-actions { flex-direction: column; }
+  .ai-review-actions button { width: 100%; }
+}

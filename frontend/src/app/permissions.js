@@ -1,3 +1,5 @@
+import { apiFetch } from './api'
+
 export const permissionByRoute = {
   '/admin/dashboard': 'dashboard.view',
   '/admin/complaints': 'complaints.view',
@@ -28,8 +30,9 @@ export function getRolePermissions(role) {
 }
 
 export async function loadRolePermissions() {
+  if (!getAuth()) { rolePermissions = {}; return }
   try {
-    const response = await fetch('/api/role-permissions', { signal: AbortSignal.timeout(5000) })
+    const response = await apiFetch('/api/role-permissions', { signal: AbortSignal.timeout(5000) })
     if (!response.ok) throw new Error('Unable to load permissions.')
     const server = await response.json()
     rolePermissions = server
@@ -54,7 +57,7 @@ export async function refreshAuthRole() {
   const auth = getAuth()
   if (!auth?.email) return
   try {
-    const response = await fetch(`/api/users/by-email/${encodeURIComponent(auth.email)}`, { signal: AbortSignal.timeout(5000) })
+    const response = await apiFetch(`/api/users/by-email/${encodeURIComponent(auth.email)}`, { signal: AbortSignal.timeout(5000) })
     if (response.status === 404) { localStorage.removeItem('laporkita-auth'); return }
     if (!response.ok) return
     const user = await response.json()

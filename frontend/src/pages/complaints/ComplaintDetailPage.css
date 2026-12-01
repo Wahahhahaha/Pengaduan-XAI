@@ -108,7 +108,43 @@
   background: #fff1f2;
 }
 
+.detail-evidence { margin: 22px 0; padding: 18px; border: 1px solid #e9ebef; border-radius: 10px; background: #fbfcfd; }
+.detail-evidence h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 14px; }
+.detail-evidence > div { display: flex; flex-wrap: wrap; gap: 16px; }
+.detail-evidence figure { margin: 0; width: min(100%, 280px); }
+.detail-evidence img { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; }
+.detail-evidence figcaption { margin-top: 6px; color: #64748b; font-size: 11px; }
+.workflow-field > span svg { vertical-align: -2px; }
+
+.citizen-tracking { margin: 22px 0; padding: 20px; border: 1px solid #e7ebf0; border-radius: 10px; background: #fff; }
+.citizen-tracking-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.citizen-tracking-heading h2 { margin: 5px 0; font-size: 17px; }
+.citizen-tracking-heading p { margin: 0; color: #697586; font-size: 12px; }
+.citizen-progress { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.citizen-progress-step { min-width: 0; color: #8993a1; }
+.citizen-progress-dot { display: grid; place-items: center; width: 27px; height: 27px; margin-bottom: 9px; border: 1px solid #d8dee7; border-radius: 50%; background: #fff; font-size: 11px; font-weight: 700; }
+.citizen-progress-step b,.citizen-progress-step small { display: block; }
+.citizen-progress-step b { font-size: 11px; line-height: 1.35; }
+.citizen-progress-step small { margin-top: 4px; font-size: 10px; line-height: 1.45; }
+.citizen-progress-step.done .citizen-progress-dot { color: #fff; background: #159566; border-color: #159566; }
+.citizen-progress-step.done b,.citizen-progress-step.current b { color: #172033; }
+.citizen-progress-step.current .citizen-progress-dot { color: #fff; background: #b91c1c; border-color: #b91c1c; box-shadow: 0 0 0 4px #fff0f0; }
+.citizen-progress-step.current small { color: #626d7b; }
+.citizen-status-callout { margin-top: 18px; padding: 15px; border: 1px solid #fecaca; border-radius: 8px; background: #fff8f8; }
+.citizen-status-callout b { display: block; color: #8f1d1d; font-size: 12px; }
+.citizen-status-callout p { margin: 6px 0 12px; color: #5f6672; font-size: 12px; line-height: 1.5; white-space: pre-wrap; }
+.citizen-status-callout label { display: grid; gap: 7px; color: #475569; font-size: 12px; font-weight: 700; }
+.citizen-status-callout textarea { min-height: 88px; resize: vertical; border: 1px solid #d9dee6; border-radius: 7px; padding: 10px; font: inherit; }
+.citizen-status-callout .primary-btn { margin-top: 10px; }
+.citizen-status-callout.rejected { border-color: #fecaca; background: #fff1f2; }
+
 @media (max-width: 800px) {
+  .citizen-progress { grid-template-columns: 1fr; gap: 0; }
+  .citizen-progress-step { display: grid; grid-template-columns: 27px 1fr; gap: 10px; min-height: 61px; }
+  .citizen-progress-dot { position: relative; z-index: 1; }
+  .citizen-progress-step:not(:last-child) .citizen-progress-dot::after { position: absolute; top: 25px; left: 12px; width: 1px; height: 34px; content: ''; background: #d8dee7; }
+  .citizen-progress-step.done:not(:last-child) .citizen-progress-dot::after { background: #159566; }
+  .citizen-progress-heading { flex-direction: column; }
   .detail-page .workflow-fields {
     grid-template-columns: 1fr !important;
   }

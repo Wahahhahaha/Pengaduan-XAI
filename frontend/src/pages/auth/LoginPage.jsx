@@ -4,6 +4,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useToast } from '../../app/toast'
 import useWebsiteSettings from '../../hooks/useWebsiteSettings'
 import { recordActivity } from '../../app/activity'
+import { apiFetch } from '../../app/api'
 import './LoginPage.css'
 
 const presets = {
@@ -35,7 +36,7 @@ export default function LoginPage() {
     event.preventDefault()
     if (!email || !password) return toast('Email and password are required.', 'error')
     try {
-      const response = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.trim(), password }) })
+      const response = await apiFetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.trim(), password }) })
       if (!response.ok) throw new Error('Invalid email or password.')
       const user = await response.json()
       localStorage.setItem('laporkita-auth', JSON.stringify({ email: user.email, name: user.name, role: user.role_key, role_id: user.role_id }))

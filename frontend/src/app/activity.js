@@ -1,3 +1,5 @@
+import { apiFetch } from './api'
+
 let coordinates = null
 let locationRequested = false
 
@@ -12,7 +14,8 @@ export function requestLocation() {
 }
 
 export function recordActivity(action) {
-  let actor = 'Guest'
-  try { actor = JSON.parse(localStorage.getItem('laporkita-auth') || 'null')?.email || 'Guest' } catch { /* invalid session */ }
-  return fetch('/api/activity-logs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ actor, action, ...coordinates }), keepalive: true }).catch(() => {})
+  let auth = null
+  try { auth = JSON.parse(localStorage.getItem('laporkita-auth') || 'null') } catch { /* invalid session */ }
+  if (!auth?.email) return Promise.resolve()
+  return apiFetch('/api/activity-logs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ actor: auth.email, action, ...coordinates }), keepalive: true }).catch(() => {})
 }

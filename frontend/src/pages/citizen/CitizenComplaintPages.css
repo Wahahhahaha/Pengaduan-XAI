@@ -1,0 +1,85 @@
+@media (max-width: 600px) {
+  .citizen-form-page {
+    padding: 16px !important;
+    border-radius: 10px;
+  }
+
+  .citizen-form-heading {
+    gap: 11px;
+    padding: 12px 0 16px;
+    margin: 6px 0 19px;
+  }
+
+  .citizen-form-heading h2 {
+    font-size: 20px;
+  }
+
+  .citizen-form-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .citizen-complaint-form {
+    gap: 16px;
+  }
+
+  .citizen-complaint-form label {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .citizen-complaint-form input,
+  .citizen-complaint-form select,
+  .citizen-complaint-form textarea {
+    min-height: 48px;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .citizen-complaint-form textarea {
+    min-height: 150px;
+  }
+
+  .citizen-complaint-form .photo-input {
+    min-height: 54px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .citizen-complaint-form .photo-input > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .citizen-complaint-form .photo-preview {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .citizen-complaint-form .photo-preview button {
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .citizen-form-footer {
+    gap: 12px;
+    padding-top: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .citizen-form-footer .primary-btn {
+    min-height: 48px;
+    font-size: 14px;
+  }
+}
+
+.citizen-complaint-form :focus-visible,
+.citizen-form-footer .primary-btn:focus-visible {
+  outline: 3px solid #b91c1c;
+  outline-offset: 2px;
+}
